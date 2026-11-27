@@ -1,0 +1,13 @@
+Ricercar
+Copyright 2026 Cetirzine
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It implements the protocol described in "Cogentic: Multi-Agent Orchestration for Automated Proof
+Discovery" by Cai, Gupta, Jiang, Liaw, Mehta, Velegkas and Wang (arXiv:2609.40324). The prompts
+and code were written independently from the paper's description.
+
+Its integrity detectors are ported from SieveSci (https://github.com/Cetirzine/SieveSci) by the
+same author, together with the planted-error evaluation corpus in internal/integrity/testdata.
+
+Bundled fonts and third-party components keep their own licences; see THIRD_PARTY_NOTICES.md.

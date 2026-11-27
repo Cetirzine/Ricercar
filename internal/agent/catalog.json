@@ -1,0 +1,49 @@
+{
+  "notes": "Advice for the coordinator, not rules. It chooses freely among the models discovery lists; the run's own per-model outcomes outweigh these cards. A listed model without a card is simply new: judge it by its name and its outcomes. Edit this file (Settings → Models shows its path) when vendors ship new models.",
+  "avoid": [
+    "Orchestrator entries of Antigravity (planning + execution pairs, not a single model)",
+    "Gemini 4 Argon (being retired)",
+    "Models older than the current generation of their family when a current one is listed"
+  ],
+  "families": {
+    "claude-fable": { "match": ["fable"], "vendor": "anthropic", "tier": "frontier", "positioning": "Anthropic's most capable model; deepest reasoning and the longest autonomous work.", "use_for": ["investigator", "solo_verifier", "cross_verifier", "final_auditor"] },
+    "claude-opus": { "match": ["opus"], "vendor": "anthropic", "tier": "frontier", "positioning": "Deep reasoning, careful verification and long agentic work.", "use_for": ["investigator", "solo_verifier", "cross_verifier", "lemma_verifier", "final_auditor", "writer", "orchestrator"] },
+    "claude-sonnet": { "match": ["sonnet"], "vendor": "anthropic", "tier": "strong", "positioning": "Strong all-round agent at lower cost and higher speed than Opus.", "use_for": ["literature", "summarizer", "auditor", "comparator", "writer", "advisor"] },
+    "claude-haiku": { "match": ["haiku"], "vendor": "anthropic", "tier": "fast", "positioning": "Fast and economical; narrow tasks and narration.", "use_for": ["narrator", "summarizer"] },
+    "gpt-sol": { "match": ["-sol"], "vendor": "openai", "tier": "frontier", "positioning": "OpenAI's top tier in Codex; deep reasoning at high effort levels.", "use_for": ["investigator", "solo_verifier", "cross_verifier", "final_auditor"] },
+    "gpt-terra": { "match": ["-terra"], "vendor": "openai", "tier": "strong", "positioning": "Balanced tier in Codex; strong coding and analysis.", "use_for": ["investigator", "literature", "auditor", "writer", "comparator"] },
+    "gpt-luna": { "match": ["-luna"], "vendor": "openai", "tier": "fast", "positioning": "Fast tier in Codex.", "use_for": ["summarizer", "advisor", "narrator"] },
+    "gpt-astra": { "match": ["-astra"], "vendor": "openai", "tier": "strong", "positioning": "Codex tier between Sol and Terra.", "use_for": ["investigator", "solo_verifier", "writer"] },
+    "gemini-carbon": { "match": ["carbon"], "vendor": "google", "tier": "frontier", "positioning": "Google's model for the hardest problems; slow, thinks long, careful verification.", "use_for": ["investigator", "solo_verifier", "final_auditor"] },
+    "gemini-neon": { "match": ["neon"], "vendor": "google", "tier": "frontier", "positioning": "Deep reasoning and long context, faster than Carbon; check its citations.", "use_for": ["investigator", "cross_verifier", "writer", "summarizer"] },
+    "gemini-hydrogen": { "match": ["hydrogen"], "vendor": "google", "tier": "fast", "positioning": "Fast, economical, low hallucination; literature and narrow tasks.", "use_for": ["literature", "summarizer", "advisor", "narrator"] },
+    "deepseek": { "match": ["deepseek"], "vendor": "deepseek", "tier": "strong", "positioning": "Strong reasoning at low cost through the API.", "use_for": ["investigator", "summarizer", "literature", "advisor"] },
+    "glm": { "match": ["glm"], "vendor": "zhipu", "tier": "strong", "positioning": "Strong coding agent model through the API.", "use_for": ["investigator", "literature", "summarizer"] }
+  },
+  "roles": {
+    "orchestrator": "Long, tool-free coordination decisions in JSON; reliability over depth. Never does the science.",
+    "literature": "Web and literature search; exact citations matter most (low hallucination), plus speed.",
+    "summarizer": "Reads a long history and condenses it for one slot; called often: long-context reading and economy.",
+    "investigator": "The hardest work: proofs, analyses, experiments in code. Maximum depth. Diversify models within a round so investigators do not share blind spots.",
+    "solo_verifier": "Adversarial line-by-line check of one candidate, re-running or re-implementing computations. Depth and strictness; prefer a vendor different from the candidate's investigator.",
+    "cross_verifier": "Reads all candidates of a round side by side: long context plus depth; prefer a vendor different from most of the round's investigators.",
+    "auditor": "Faithful restatement of confirmed fragments as self-contained lemmas: precision, moderate depth.",
+    "lemma_verifier": "Adversarial check of one short lemma: depth over speed, short inputs.",
+    "advisor": "Process analysis of logs across the run, no science: long reading, short output, economy.",
+    "comparator": "Which verified result is strongest: moderate depth.",
+    "writer": "Long faithful exposition: long output, clarity, no new science.",
+    "final_auditor": "Last gate against errors introduced in exposition: maximum strictness.",
+    "narrator": "One-paragraph overview of the swarm for the person: the cheapest, fastest model."
+  },
+  "cli_models": {
+    "claude-code": [
+      { "id": "opus", "display": "Claude Opus (latest)" },
+      { "id": "claude-fable-5-2", "display": "Claude Fable 5.2" },
+      { "id": "sonnet", "display": "Claude Sonnet (latest)" },
+      { "id": "haiku", "display": "Claude Haiku (latest)" }
+    ],
+    "gemini-cli": [
+      { "id": "default", "display": "Gemini CLI default" }
+    ]
+  }
+}

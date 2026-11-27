@@ -1,0 +1,30 @@
+name: release
+
+# Push a tag such as v0.1.0: builds macOS (universal), Windows and Linux (x64 and ARM64) and
+# attaches them, with SHA256SUMS, to the GitHub release of that tag.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: go test ./internal/...
+      - run: bun run build -- -platform darwin/universal,windows/amd64,windows/arm64,linux/amd64,linux/arm64
+      - run: scripts/package-release.sh "${GITHUB_REF_NAME#v}"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Ricercar ${GITHUB_REF_NAME#v}" --notes "See the README for installation."
+          gh release upload "$GITHUB_REF_NAME" build/release/* --clobber
