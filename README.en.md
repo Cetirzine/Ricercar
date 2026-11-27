@@ -5,7 +5,7 @@
 <h1 align="center">Ricercar</h1>
 
 <p align="center">
-  <em>A team of agents works one scientific question the way the voices of a fugue work one subject, and a result is accepted only when two independent verifiers pass it.</em>
+  An open-source implementation of the Cogentic protocol (arXiv:2609.40324) for proof discovery and computationally verifiable science
 </p>
 
 <p align="center">
@@ -25,23 +25,23 @@
   <img src="docs/screenshots/run-overview.png" width="900" alt="Ricercar: the overview of an inquiry">
 </p>
 
-**Ricercar** is a scientific discovery app that runs on your machine. You write down a question: a conjecture, a measurement to reproduce, a quantity to optimise. A coordinator sizes the inquiry and builds a team from the models you already have: Claude Code, Codex, Antigravity, Gemini CLI, or any API. It then works through the [Cogentic protocol](https://arxiv.org/abs/2609.40324) round by round: literature, independent briefings, investigators in parallel, a solo and a cross verification, a ledger of verified lemmas, and a process review. The inquiry ends with a self-contained manuscript that has passed a final audit.
+**Ricercar** is a multi-agent system for scientific discovery that runs locally. It implements the [Cogentic protocol](https://arxiv.org/abs/2609.40324) of Cai et al. (2026) and extends it from proof discovery to questions that can be checked by computation, such as numerical experiments, reproductions of data analyses and optimisation problems. A coordinating agent runs the protocol in rounds. Each round consists of a literature search, independent briefings for each slot, parallel investigation, solo and cross verification, admission of lemmas to a ledger after isolated checks, and a process review. Verified results are compared, written up and audited into a self-contained manuscript. Agents can run on command-line tools (Claude Code, Codex, Antigravity, Gemini CLI) or on any API model.
 
-> A *ricercar* is the Renaissance and Baroque form whose name means "to search out" (Italian *ricercare*), the ancestor of the fugue: independent voices take up one subject and work it through in imitation. The icon is the **segno**, the sign *dal segno* sends a player back to, as every round of an inquiry returns to its start.
+The name is taken from the ricercar, a Renaissance and Baroque contrapuntal form and precursor of the fugue (Italian *ricercare*, "to search out"). The icon is the segno, the repeat sign of musical notation.
 
-## Why Ricercar
+## Features
 
-- **Two gates for every result.** Each candidate is reviewed alone by one verifier, then alongside the round's other candidates by a cross verifier, and is accepted only if both pass it. A computational claim passes only if the verifier re-runs or re-implements it and the results match. A review that could not be done counts as a fail.
-- **The protocol lives in code.** A state engine keeps every invariant of the paper: one candidate per slot, double verification, ledger admission only after an isolated check, dead ends recorded only on verified evidence, and a process review before each new round. A model that tries to skip a step cannot.
-- **Your models, as they are.** Subscription CLIs (Claude Code, Codex, Antigravity, Gemini CLI) run headless without touching their sign-ins. API models run on a built-in agent kernel. The coordinator picks a model for every agent from what is actually available, with nothing hard-coded, and puts verifiers on a different vendor from the work they check where it can.
-- **Oversight from [SieveSci](https://github.com/Cetirzine/SieveSci).** Deterministic integrity detectors catch:
-  - hard-coded results, swallowed errors and seed fishing;
-  - synthetic data passed off as measured, and uncorrected multiple tests;
-  - "success" contradicted by a failed run, and numbers or citations found in no evidence.
-
-  On SieveSci's planted-error corpus they catch 25 of 27 defects with no false alarm on 18 clean controls. Their findings are handed to the verifiers to rule on.
-- **Web access inside and outside mainland China.** Search engines are ordered by the network you are on and run two at a time, with automatic fallback. Pages your network cannot reach are read server-side through DeepSeek.
-- **A trace of every step.** A hash-chained provenance log (tampering shows), an automatic lab notebook and an exportable report, all as plain text files you can keep in git.
+- **Double independent verification.** Each candidate result is reviewed by a solo verifier and by a cross verifier, and is accepted only if both pass it. For results that involve computation, the verifier must re-run or independently re-implement the computation and obtain matching results. A review that cannot be completed is recorded as a failure.
+- **Protocol constraints enforced by a state engine.** The invariants of the paper are enforced in code rather than left to the models:
+  - one candidate per slot;
+  - double verification;
+  - admission of lemmas only after an isolated check;
+  - exclusion of a direction only on verified evidence;
+  - a process review before each new round.
+- **Model access and assignment.** Subscription command-line tools (Claude Code, Codex, Antigravity, Gemini CLI) are run headless, and API models through a built-in agent kernel. The coordinator assigns each agent a model from those available and, where possible, assigns verifiers a model from a different vendor than the work they review, to reduce shared bias.
+- **Integrity checks.** Deterministic detectors from [SieveSci](https://github.com/Cetirzine/SieveSci) flag hard-coded results, swallowed exceptions, seed selection, unlabelled synthetic data and uncorrected multiple comparisons. They also flag completion claims that contradict execution records, and figures or citations without a source. On SieveSci's planted-error corpus they detect 25 of 27 defects with no false positives on 18 controls. Their findings are passed to the verifiers as leads to be assessed.
+- **Web search.** The order of search engines depends on the network (mainland China or elsewhere). Two engines are queried in parallel and their results merged; a failing engine is replaced by the next. Pages that cannot be reached directly are retrieved server-side through DeepSeek.
+- **Traceability.** Every agent action is recorded in a hash-chained provenance log in which later modification is detectable, together with an automatic lab notebook and a full report. All run data are plain text files suitable for version control.
 
 ## Screenshots
 
@@ -51,7 +51,7 @@
     <td><img src="docs/screenshots/run-dark.png" alt="Dark appearance"></td>
   </tr>
   <tr>
-    <td align="center"><sub>A new inquiry: the staff draws in and the segno is set at its start</sub></td>
+    <td align="center"><sub>A new inquiry</sub></td>
     <td align="center"><sub>Dark appearance</sub></td>
   </tr>
   <tr>
@@ -59,8 +59,8 @@
     <td><img src="docs/screenshots/manuscript.png" alt="Manuscript"></td>
   </tr>
   <tr>
-    <td align="center"><sub>The graph: who read and who judged whose work</sub></td>
-    <td align="center"><sub>An audited manuscript, with LaTeX</sub></td>
+    <td align="center"><sub>Graph of reading and review relations between agents</sub></td>
+    <td align="center"><sub>An audited manuscript (with LaTeX)</sub></td>
   </tr>
 </table>
 
@@ -70,7 +70,7 @@
   <img src="docs/figure/ricercar_architecture.png" width="900" alt="Ricercar architecture">
 </p>
 
-A round runs an S-shaped path through six stages and returns to the segno for the next one. The figure is drawn in R ([docs/figure/architecture.R](docs/figure/architecture.R)) with the app's own typefaces, Newsreader and Hanken Grotesk (SIL OFL).
+Each round passes through six stages (literature, briefings, investigation, verification, audit and ledger, process review) before the next round begins. The figure is drawn in R ([docs/figure/architecture.R](docs/figure/architecture.R)) with the typefaces of the interface, Newsreader and Hanken Grotesk (SIL OFL).
 
 ## Install
 
@@ -101,7 +101,7 @@ Linux needs GTK 3 and WebKitGTK 4.1 (Debian/Ubuntu: `sudo apt install libwebkit2
 3. **Write the question** and press *Begin inquiry*. *Refine the question* offers a sharper statement first. *Options* sets the field, the priority (quality, balanced, economy), one model for every agent, or a start time.
 4. **Watch it work.** The tabs are Overview, Board (write to the coordinator at any time), Members, Graph, Ledger, Record, Manuscript and Files. You can change concurrency, pause, resume or stop at any time.
 
-To see the interface and a whole inquiry without spending quota, use the demo, which runs scripted agents in a separate temporary workspace:
+A demo mode runs scripted agents in a separate temporary workspace without calling any model, to show the interface and a complete inquiry:
 
 ```bash
 go run . serve --demo --web dist
@@ -117,7 +117,7 @@ go run . serve --demo --web dist
 | Gemini CLI | `gemini -p -o stream-json` | default model |
 | APIs | built-in kernel: tool loop, pruning by receipts, compaction near the limit, repeat-call guard, steering mid-turn | each provider's `/models` |
 
-Capabilities are learned from use. If a model's endpoint refuses tool calls, Ricercar remembers this and lets **DeepSeek** (deepseek-flash with server-side web search and page reading) research first, handing the model a brief with sources. Advice cards live in `catalog.json` (Settings opens it); the coordinator treats them as advice, not rules.
+If a model's endpoint rejects tool calls, the system records this limitation. **DeepSeek** (deepseek-flash with server-side web search and page reading) then performs the research first and supplies a brief with sources, and the model completes the reasoning. Model advice cards are kept in `catalog.json` (Settings opens it) and serve only as guidance for the coordinator.
 
 ## Web search
 
@@ -130,7 +130,7 @@ Capabilities are learned from use. If a model's endpoint refuses tool calls, Ric
 | Bing (cn.bing.com) | nothing | inside and outside mainland China |
 | DuckDuckGo | nothing | outside mainland China |
 
-The network is detected (or set by you); engines are ordered for it, run two at a time with interleaved results, and fall through on failure. Pages are read directly, then through DeepSeek Fetch, then Jina Reader. A proxy setting covers the app and the CLIs it starts. Literature goes through OpenAlex, arXiv, Crossref and Europe PMC. CLI agents get the same tools from the built-in MCP server (`ricercar mcp`).
+The network is detected automatically or set in Settings, and determines the engine order. Two engines are queried at a time with interleaved results; a failing engine is replaced by the next. Pages are read directly, then through DeepSeek Fetch, then through Jina Reader. The proxy setting applies to the application and to the command-line tools it starts. Literature is searched separately through OpenAlex, arXiv, Crossref and Europe PMC. Command-line agents use the same tools through the built-in MCP server (`ricercar mcp`).
 
 ## Build from source
 
@@ -178,20 +178,20 @@ src/                 interface (React + TypeScript)
 docs/figure          architecture figure (R)
 ```
 
-## Design
+## Interface
 
-The interface takes a printed score as its model: score-paper white, engraving ink and hairlines. One ink colour, manuscript blue-black, marks what is under way, and wine marks rejections. Progress is a five-line staff where each round is a boxed rehearsal mark and stages read like tempo markings in italic. A finished inquiry ends on a final double barline. On launch the staff draws itself in and the segno is set at its start, like the first bar of a movement; otherwise the interface moves only in reply to events. Latin text, half-width symbols and figures are set in [Newsreader](https://github.com/productiontype/Newsreader), Chinese and full-width symbols in [LXGW Neo ZhiSong](https://github.com/lxgw/LxgwNeoZhiSong).
+The interface uses a monochrome style close to a printed score. Hairlines delimit structure, one accent colour (blue-black) marks work in progress, and a dark red marks rejected results. Progress is drawn as a five-line staff: each round corresponds to a rehearsal mark, and a completed inquiry ends with a final barline. Latin text, half-width symbols and figures are set in [Newsreader](https://github.com/productiontype/Newsreader); Chinese text and full-width symbols in [LXGW Neo ZhiSong](https://github.com/lxgw/LxgwNeoZhiSong).
 
 ## Status
 
-- **Tested:**
-  - the engine's invariants;
-  - a whole swarm run with scripted agents, including a refused answer corrected, a contested candidate, a verified lemma and a manuscript sent back by the final audit;
-  - the integrity baseline and tamper detection in the provenance chain;
-  - the automatic switch to the research helper for models without tool calling.
-- **Checked live:** all four CLI kernels and their model lists are detected, a real Codex turn completes, and search falls back correctly on a mainland Chinese network.
-- **Costs:** a full real inquiry spends real quota, so start it on a question you care about.
-- **Review:** as in the paper, results need checking by a domain expert.
+- **Automated tests cover:**
+  - the invariants of the state engine;
+  - a complete run with scripted agents, including correction after an answer rejected by the engine, disagreement between verifiers, admission of a lemma, and a manuscript returned by the final audit;
+  - the integrity baseline and tamper detection in the provenance log;
+  - the fallback to the research helper for models without tool calling.
+- **Verified in a live environment:** all four command-line kernels and their model lists are recognised, a real Codex call succeeds, and search falls back correctly on a mainland Chinese network.
+- **Not yet done:** a complete inquiry has not been run on real models; it consumes a substantial amount of quota.
+- **Review:** as in the original paper, results produced by the system require review by a domain expert.
 
 ## Acknowledgements
 

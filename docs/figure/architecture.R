@@ -78,7 +78,7 @@ p <- ggplot() +
   # ---- title ------------------------------------------------------------------------------------
   segno_at(4, 126.4, 9.5) +
   txt(15.5, 125.4, "Ricercar", size = 12.5, family = "RcDisplay") +
-  txt(43.5, 124.2, "scientific discovery as a ricercar: independent voices on one subject, accepted only when two verifiers agree",
+  txt(43.5, 124.2, "an implementation of the Cogentic protocol (Cai et al., arXiv:2609.40324) for proof discovery and computationally verifiable science",
       size = 6.1, face = "italic", colour = col[["grey"]]) +
   hair(4, 179, 115.2, col[["ink"]], 0.35) +
 
@@ -102,7 +102,7 @@ p <- ggplot() +
         "one summarizer per slot reads\nthe record independently and\nwrites that slot's briefing") +
   arr(120.5, 99, 122.4, 99) +
   stage(122.5, 151, 92, 106, "3", "Investigators",
-        "parallel voices on diverse models:\nproof, analysis, code, experiment,\ncounterexample, optimisation") +
+        "run in parallel on diverse models;\nproofs, analyses, code experiments,\ncounterexamples, optimisation") +
   arr(136.8, 92, 136.8, 87.6) +
   stage(122.5, 151, 70, 87.4, "4", "Verification gate",
         "solo verifier for each candidate\ncross verifier over all of them\naccepted only if both pass\ncomputations are re-run\nunreviewed counts as a fail",
