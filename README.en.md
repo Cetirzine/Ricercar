@@ -27,7 +27,7 @@
 
 **Ricercar** is a scientific discovery app that runs on your machine. You write down a question: a conjecture, a measurement to reproduce, a quantity to optimise. A coordinator sizes the inquiry and builds a team from the models you already have: Claude Code, Codex, Antigravity, Gemini CLI, or any API. It then works through the [Cogentic protocol](https://arxiv.org/abs/2609.40324) round by round: literature, independent briefings, investigators in parallel, a solo and a cross verification, a ledger of verified lemmas, and a process review. The inquiry ends with a self-contained manuscript that has passed a final audit.
 
-> A *ricercar* is the Renaissance and Baroque form whose name means "to search out" (Italian *ricercare*), the ancestor of the fugue: independent voices take up one subject and work it through in imitation. The icon is the **segno (𝄋)**, the sign *dal segno* sends a player back to, as every round of an inquiry returns to its start.
+> A *ricercar* is the Renaissance and Baroque form whose name means "to search out" (Italian *ricercare*), the ancestor of the fugue: independent voices take up one subject and work it through in imitation. The icon is the **segno**, the sign *dal segno* sends a player back to, as every round of an inquiry returns to its start.
 
 ## Why Ricercar
 
